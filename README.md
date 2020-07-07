@@ -1,30 +1,74 @@
-# Subscan
+# SUBSCAN
 
 ![License: GPL](https://img.shields.io/badge/license-GPL-blue.svg)
 [![Go Report Card](https://goreportcard.com/badge/github.com/itering/subscan)](https://goreportcard.com/report/github.com/itering/subscan)
 ![subscan](https://github.com/itering/subscan/workflows/subscan/badge.svg)
 
-The open source version of [subscan.io][subscan]
 
-This repo has long time no updates because our team were busy with upgrading [subscan.io][subscan] for 
-[darwinia][darwina] last days.
+SUBSCAN is a high-precision blockchain browser that aggregates the Substrate ecological network and provides you with a perfect browsing experience.
 
-Subscan will catch up the progress of [subscan.io][subscan] soon, **early in June** if everything works fine,
-after that, appreciating for your contributions!
+This project is an open source version of [subscan](https://subscan.io)
 
-## Docs
 
-Looking for docs? [here](./docs.md) it is.
+## API doc
 
-## Authors
+The default API can be found here [DOC](/docs/index.md)
 
-The original author of Subscan is [itering][itering]/[bobin][bobin]
+
+### Feature
+
+1. Separation of API Server and background listener
+2. Support Substrate network custom type registration [Type](/custom_type.md)
+3. Support index block, Extrinsic, Event, log
+4. More data can be indexed by custom plugins [Plugins](/plugins)
+5. [gen](/tools/gen-plugin) tool can automatically generate plug-in templates
+6. Built-in default HTTP API [DOC](/docs/index.md)
+
+### Install
+
+```bash
+make &&  ./cmd/subscan --conf configs install
+```
+
+### RUN
+
+> API 
+
+```bash
+
+./cmd/subscan --conf configs
+
+```
+
+> Daemon
+
+```bash
+./cmd/subscan --conf configs start substrate
+./cmd/subscan --conf configs stop substrate
+```
+
+
+### Docker
+
+```bash
+
+docker-composer build
+
+docker-composer up -d
+
+```
 
 ## LICENSE
 
 GPL-3.0
 
-[bobin]: https://github.com/freehere107
-[darwinia]: https://github.com/darwinia-network/darwinia
-[itering]: https://github.com/itering
-[subscan]: https://subscan.io/
+
+## Resource
+ 
+[ITERING] https://github.com/itering
+
+[SUBSCAN] https://subscan.io/
+
+[Darwinia] https://github.com/darwinia-network/darwinia
+
+[freehere107] https://github.com/freehere107
