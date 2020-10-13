@@ -22,9 +22,12 @@ export default {
   },
   async mounted() {
     if (process.client) {
-      let module = await import(`~/plugins${this.$route.path}.js`)
-      this.demo = module.default;
-      this.initAmis();
+      let name = this.$route.params && this.$route.params.pathMatch;
+      let result = await this.$axios.$post("/api/scan/plugins/ui", {name: name});
+      if (result.data) {
+        this.demo = result.data;
+        this.initAmis();
+      }
     }
   },
   methods: {
